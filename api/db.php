@@ -52,21 +52,30 @@ class DB{
         if(isset($array['id'])){
             //update
             $sql="UPDATE $this->table SET ";
+            $tmp=$this->a2s($array);
+            $sql .= join(",",$tmp);
+            $sql .=" WHERE `id`='{$array['id']}'";
 
-            
         }else{
             //insert
             $sql="INSERT INTO $this->table ";
+            $cols=array_keys($array);
+            $sql .= "(`".join("`,`",$cols)."`)";
+            $sql .= " VALUES('".join("','",$array) ."')";
 
         }
-
+        //echo $sql;
         return $this->pdo->exec($sql);
     }
 
     function del(...$arg){
         $sql="DELETE FROM $this->table ";
-
-
+        if(is_array($arg[0])){
+            $tmp=$this->a2s($arg[0]);
+            $sql .= " WHERE ".join(" && ",$tmp);
+        }else{
+            $sql .= " WHERE `id`='{$arg[0]}'";
+        }
         return $this->pdo->exec($sql);
     }
 
