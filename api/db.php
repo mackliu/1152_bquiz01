@@ -18,15 +18,33 @@ class DB{
 
     function all(...$arg){
         $sql="SELECT * FROM $this->table ";
+        if(isset($arg[0])){
+            if(is_array($arg[0])){
+                $tmp=$this->a2s($arg[0]);
+                $sql .= " WHERE ".join(" && ",$tmp);
+            }else{
+                $sql .= $arg[0];
+            }
+        }
 
-
+        if(isset($arg[1])){
+                $sql .= $arg[1];
+        }
+        //echo $sql;
         return $this->pdo->query($sql)->fetchAll();
     }
 
     function find(...$arg){
         $sql="SELECT * FROM $this->table ";
+        
+            if(is_array($arg[0])){
+                $tmp=$this->a2s($arg[0]);
+                $sql .= " WHERE ".join(" && ",$tmp);
+            }else{
+                $sql .= " WHERE `id`='{$arg[0]}'";
+            }
 
-
+        //echo sql;
         return $this->pdo->query($sql)->fetch();
     }
 
@@ -53,6 +71,12 @@ class DB{
     }
 
     private function a2s($array){
+            $tmp=[];
+        foreach($array as $key => $value){
+            $tmp[]="`$key` = '$value'";
+        }
+
+        return $tmp;
 
     }
 
@@ -102,3 +126,6 @@ function dd($array){
 }
 
 
+$Tran=new DB('transactions');
+
+dd($Tran->find(['account'=>'悠遊卡']));
