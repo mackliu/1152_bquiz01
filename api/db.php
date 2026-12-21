@@ -90,28 +90,72 @@ class DB{
     }
 
 
-    function sum(){
-        $sql="SELECT sum(?) FROM $this->table ";
+    function sum($col,...$arg){
+        $sql="SELECT sum(`$col`) FROM $this->table ";
+        if(isset($arg[0])){
+            if(is_array($arg[0])){
+                $tmp=$this->a2s($arg[0]);
+                $sql .= " WHERE ".join(" && ",$tmp);
+            }else{
+                $sql .= $arg[0];
+            }
+        }
 
+        if(isset($arg[1])){
+                $sql .= $arg[1];
+        }
 
         return $this->pdo->query($sql)->fetchColumn();
     }
 
-    function max(){
-        $sql="SELECT max(?) FROM $this->table ";
+    function max($col,...$arg){
+        $sql="SELECT max(`$col`) FROM $this->table ";
+        if(isset($arg[0])){
+            if(is_array($arg[0])){
+                $tmp=$this->a2s($arg[0]);
+                $sql .= " WHERE ".join(" && ",$tmp);
+            }else{
+                $sql .= $arg[0];
+            }
+        }
 
+        if(isset($arg[1])){
+                $sql .= $arg[1];
+        }
         return $this->pdo->query($sql)->fetchColumn();
     }
 
-    function min(){
-        $sql="SELECT min(?) FROM $this->table ";
+    function min($col,...$arg){
+        $sql="SELECT min(`$col`) FROM $this->table ";
+        if(isset($arg[0])){
+            if(is_array($arg[0])){
+                $tmp=$this->a2s($arg[0]);
+                $sql .= " WHERE ".join(" && ",$tmp);
+            }else{
+                $sql .= $arg[0];
+            }
+        }
 
+        if(isset($arg[1])){
+                $sql .= $arg[1];
+        }
         return $this->pdo->query($sql)->fetchColumn();
     }
 
-    function count(){
+    function count(...$arg){
         $sql="SELECT count(`id`) FROM $this->table ";
+        if(isset($arg[0])){
+            if(is_array($arg[0])){
+                $tmp=$this->a2s($arg[0]);
+                $sql .= " WHERE ".join(" && ",$tmp);
+            }else{
+                $sql .= $arg[0];
+            }
+        }
 
+        if(isset($arg[1])){
+                $sql .= $arg[1];
+        }
 
         return $this->pdo->query($sql)->fetchColumn();
     }
@@ -137,4 +181,5 @@ function dd($array){
 
 $Tran=new DB('transactions');
 
-dd($Tran->find(['account'=>'悠遊卡']));
+//dd($Tran->find(['account'=>'悠遊卡']));
+echo $Tran->sum('amount',['account'=>'悠遊卡']);
