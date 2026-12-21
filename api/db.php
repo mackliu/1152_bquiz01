@@ -179,7 +179,3 @@ function dd($array){
 }
 
 
-$Tran=new DB('transactions');
-
-//dd($Tran->find(['account'=>'悠遊卡']));
-echo $Tran->sum('amount',['account'=>'悠遊卡']);

@@ -23,7 +23,7 @@
             		<div id="menuput" class="dbor">
                     <!--主選單放此-->
                     	                    		<span class="t botli">後台管理選單</span>
-                			                            <a style="color:#000; font-size:13px; text-decoration:none;" href="./Management page_files/Management page.htm">
+                			                            <a style="color:#000; font-size:13px; text-decoration:none;" href="?do=admin&redo=title">
                             	<div class="mainmu">
                     			網站標題管理                    			</div>
                             </a>
@@ -76,7 +76,7 @@
                                 </tbody></table>
                                 <div style="width:99%; height:87%; margin:auto; overflow:auto; border:#666 1px solid;">
                                     <p class="t cent botli">網站標題管理</p>
-        <form method="post" target="back" action="?do=tii">
+        
     <table width="100%">
     	<tbody><tr class="yel">
         	<td width="45%">網站標題</td><td width="23%">替代文字</td><td width="7%">顯示</td><td width="7%">刪除</td><td></td>
@@ -84,7 +84,7 @@
     </tbody></table>
            <table style="margin-top:40px; width:70%;">
      <tbody><tr>
-      <td width="200px"><input type="button" onclick="op('#cover','#cvr','view.php?do=title')" value="新增網站標題圖片"></td><td class="cent"><input type="submit" value="修改確定"><input type="reset" value="重置"></td>
+      <td width="200px"><input type="button" onclick="op('#cover','#cvr','./modal/title.php')" value="新增網站標題圖片"></td><td class="cent"><input type="submit" value="修改確定"><input type="reset" value="重置"></td>
      </tr>
     </tbody></table>    
 
