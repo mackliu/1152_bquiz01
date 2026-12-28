@@ -178,4 +178,4 @@ function dd($array){
     echo "</pre>";
 }
 
-
+$Title=new DB('title');
