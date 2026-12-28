@@ -125,7 +125,8 @@ include_once "./api/db.php";
                                      <input type="checkbox" name="del[]" value="<?= $row['id']; ?>">
                                 </td>
                                 <td>
-                                    <button>更新圖片</button>
+                                    <button type='button' onclick="op('#cover','#cvr','./modal/update_title.php?id=<?= $row['id']; ?>')">更新圖片</button>
+                                    
                                     <input type="hidden" name="id[]" value="<?= $row['id']; ?>">
                                 </td>
                             </tr>
