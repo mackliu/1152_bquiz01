@@ -96,7 +96,7 @@ include_once "./api/db.php";
                 </table>
                 <div style="width:99%; height:87%; margin:auto; overflow:auto; border:#666 1px solid;">
                     <p class="t cent botli">網站標題管理</p>
-
+                <form action="./api/edit_title.php" method="post">
                     <table width="100%">
                         <tbody>
                             <tr class="yel">
@@ -115,17 +115,18 @@ include_once "./api/db.php";
                                     <img src="./upload/<?= $row['img']; ?>"  style="width:300px;height:30px">
                                 </td>
                                 <td>
-                                    <input type="text" name="text" value="<?= $row['text']; ?>">
+                                    <input type="text" name="text[]" value="<?= $row['text']; ?>">
                                 </td>
                                 <td>
-                                    <input type="radio" name="sh" value="<?= $row['id']; ?>">
+                                    <input type="radio" name="sh" value="<?= $row['id']; ?>" <?=($row['sh']==1)?"checked":"";?>>
                                     
                                 </td>
                                 <td>
-                                     <input type="checkbox" name="del" value="<?= $row['id']; ?>">
+                                     <input type="checkbox" name="del[]" value="<?= $row['id']; ?>">
                                 </td>
                                 <td>
                                     <button>更新圖片</button>
+                                    <input type="hidden" name="id[]" value="<?= $row['id']; ?>">
                                 </td>
                             </tr>
                             <?php 

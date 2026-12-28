@@ -31,7 +31,7 @@ class DB{
                 $sql .= $arg[1];
         }
         //echo $sql;
-        return $this->pdo->query($sql)->fetchAll();
+        return $this->pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 
     function find(...$arg){
@@ -45,7 +45,7 @@ class DB{
             }
 
         //echo sql;
-        return $this->pdo->query($sql)->fetch();
+        return $this->pdo->query($sql)->fetch(PDO::FETCH_ASSOC);
     }
 
     function save($array){
@@ -64,7 +64,7 @@ class DB{
             $sql .= " VALUES('".join("','",$array) ."')";
 
         }
-        //echo $sql;
+        echo $sql;
         return $this->pdo->exec($sql);
     }
 
@@ -163,7 +163,7 @@ class DB{
 
     function q($sql){
         
-        return $this->pdo->query($sql)->fetchAll();
+        return $this->pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 }
 
