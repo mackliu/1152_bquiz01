@@ -12,7 +12,7 @@
                     <td></td>
                 </tr>
                 <?php 
-            $rows=$Ad->all();
+            $rows=${ucfirst($do)}->all();
             foreach($rows as $row):
             ?>
                 <tr>
@@ -31,7 +31,7 @@
                         <input type="checkbox" name="del[]" value="<?= $row['id']; ?>">
                     </td>
                     <td><button type='button'
-                            onclick="op('#cover','#cvr','./modal/update_title.php?id=<?= $row['id']; ?>')">編輯次選單</button></td>
+                            onclick="op('#cover','#cvr','./modal/update_<?= $do ?>.php?id=<?= $row['id']; ?>')">編輯次選單</button></td>
                 </tr>
                 <?php 
             endforeach;
@@ -42,7 +42,7 @@
             <tbody>
                 <tr>
                     <td width="200px"><input type="button"
-                            onclick="op('#cover','#cvr','./modal/ad.php')" value="新增主選單"></td>
+                            onclick="op('#cover','#cvr','./modal/<?= $do ?>.php')" value="新增主選單"></td>
                     <td class="cent"><input type="submit" value="修改確定"><input type="reset" value="重置">
                     </td>
                 </tr>

@@ -10,7 +10,7 @@
                     <td></td>
                 </tr>
                 <?php 
-            $rows=$Title->all();
+            $rows=${ucfirst($do)}->all();
             foreach($rows as $row):
             ?>
                 <tr>
@@ -27,7 +27,7 @@
                     </td>
                     <td>
                         <button type='button'
-                            onclick="op('#cover','#cvr','./modal/update_title.php?id=<?= $row['id']; ?>')">更換動畫</button>
+                            onclick="op('#cover','#cvr','./modal/update_<?= $do ?>.php?id=<?= $row['id']; ?>')">更換動畫</button>
 
                         <input type="hidden" name="id[]" value="<?= $row['id']; ?>">
                     </td>
@@ -41,7 +41,7 @@
             <tbody>
                 <tr>
                     <td width="200px"><input type="button"
-                            onclick="op('#cover','#cvr','./modal/title.php')" value="新增動畫圖片"></td>
+                            onclick="op('#cover','#cvr','./modal/<?= $do ?>.php')" value="新增動畫圖片"></td>
                     <td class="cent"><input type="submit" value="修改確定"><input type="reset" value="重置">
                     </td>
                 </tr>

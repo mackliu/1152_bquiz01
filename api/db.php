@@ -180,3 +180,8 @@ function dd($array){
 
 $Title=new DB('title');
 $Ad=new DB('ad');
+$Admin=new DB('admin');
+$Mvim=new DB('mvim');
+$Image=new DB('image');
+$News=new DB('news');
+$Menu=new DB('menu');
