@@ -15,10 +15,10 @@
             ?>
                 <tr>
                     <td>
-                        <img src="./upload/<?= $row['img']; ?>" style="width:300px;height:30px">
+                        <img src="./upload/<?= $row['img']; ?>" style="width:150px;height:100px">
                     </td>
                     <td>
-                        <input type="radio" name="sh" value="<?= $row['id']; ?>"
+                        <input type="checkbox" name="sh" value="<?= $row['id']; ?>"
                             <?=($row['sh']==1)?"checked":"";?>>
 
                     </td>
@@ -41,7 +41,7 @@
             <tbody>
                 <tr>
                     <td width="200px"><input type="button"
-                            onclick="op('#cover','#cvr','./modal/<?= $do ?>.php')" value="新增動畫圖片"></td>
+                            onclick="op('#cover','#cvr','./modal/<?= $do ?>.php?table=<?= $do ?>')" value="新增動畫圖片"></td>
                     <td class="cent"><input type="submit" value="修改確定"><input type="reset" value="重置">
                     </td>
                 </tr>

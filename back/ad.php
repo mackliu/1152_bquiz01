@@ -35,7 +35,7 @@
             <tbody>
                 <tr>
                     <td width="200px"><input type="button"
-                            onclick="op('#cover','#cvr','./modal/<?= $do ?>.php')" value="新增動態文字廣告"></td>
+                            onclick="op('#cover','#cvr','./modal/<?= $do ?>.php?table=<?= $do ?>')" value="新增動態文字廣告"></td>
                     <td class="cent"><input type="submit" value="修改確定"><input type="reset" value="重置">
                     </td>
                 </tr>

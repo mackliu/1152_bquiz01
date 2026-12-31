@@ -17,10 +17,10 @@
             ?>
                 <tr>
                     <td>
-                        <input type="text" name="text[]" value="<?= $row['text']; ?>" style="width:95%">
+                        <input type="text" name="name[]" value="<?= $row['name']; ?>" style="width:95%">
                     </td>
                     <td>
-                        <input type="text" name="text[]" value="<?= $row['text']; ?>" style="width:95%">
+                        <input type="text" name="url[]" value="<?= $row['url']; ?>" style="width:95%">
                     </td>
                     <td></td>
                     <td>
@@ -42,7 +42,7 @@
             <tbody>
                 <tr>
                     <td width="200px"><input type="button"
-                            onclick="op('#cover','#cvr','./modal/<?= $do ?>.php')" value="新增主選單"></td>
+                            onclick="op('#cover','#cvr','./modal/<?= $do ?>.php?table=<?= $do ?>')" value="新增主選單"></td>
                     <td class="cent"><input type="submit" value="修改確定"><input type="reset" value="重置">
                     </td>
                 </tr>
