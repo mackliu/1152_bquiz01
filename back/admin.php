@@ -1,6 +1,6 @@
 <div style="width:99%; height:87%; margin:auto; overflow:auto; border:#666 1px solid;">
     <p class="t cent botli">管理者帳號管理</p>
-    <form action="./api/edit_ad.php" method="post">
+    <form action="./api/edit.php" method="post">
         <table width="100%">
             <tbody>
                 <tr class="yel">
@@ -35,7 +35,9 @@
                 <tr>
                     <td width="200px"><input type="button"
                             onclick="op('#cover','#cvr','./modal/<?= $do ?>.php?table=<?= $do ?>')" value="新增管理者"></td>
-                    <td class="cent"><input type="submit" value="修改確定"><input type="reset" value="重置">
+                    <td class="cent">
+                        <input type="hidden" name='table' value="<?= $do ?>">
+                        <input type="submit" value="修改確定"><input type="reset" value="重置">
                     </td>
                 </tr>
             </tbody>
